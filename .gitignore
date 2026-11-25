@@ -10,6 +10,10 @@
 !.yarn/releases
 !.yarn/versions
 
+
+.agents
+.claude/
+
 # testing
 /coverage
 
@@ -19,6 +23,8 @@
 
 # production
 /build
+
+.taste-skill
 
 # misc
 .DS_Store

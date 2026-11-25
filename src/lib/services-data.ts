@@ -48,6 +48,12 @@ export type ServiceDetails =
       devices: { name: string; icon: string }[];
     }
   | {
+      kind: "groups";
+      title: string;
+      subtitle?: string;
+      groups: { name: string; icon: string; items: string[] }[];
+    }
+  | {
       kind: "analyses";
       title: string;
       subtitle?: string;
@@ -66,67 +72,81 @@ export type ServiceData = {
   advantages: Advantage[];
   details: ServiceDetails;
   pricing: PricingItem[];
+  /** One or two sentences under the prices: what changes the amount, refunds. */
+  pricingNote?: string;
   faq: FaqItem[];
 };
 
 export const PRICING_DISCLAIMER =
-  "Prix de départ, en dirhams. On vous confirme le montant exact avant la première visite, et le devis est gratuit.";
+  "Prix indicatifs, en dirhams. On vous confirme le montant exact avant la visite, et le devis est gratuit.";
 
 export const services: ServiceData[] = [
   // ───────────────────────────── 1. AMBULANCE ─────────────────────────────
   {
     slug: "ambulance",
     name: "Ambulance et transport sanitaire",
-    tagline: "Une ambulance médicalisée ou un transport sanitaire, 24h/24 et 7j/7.",
+    tagline: "L'ambulance disponible la plus proche de chez vous, 24h/24 et 7j/7.",
     icon: "Ambulance",
     urgent: true,
     description: [
-      "MedCare envoie une ambulance pour une urgence comme pour un simple transport sanitaire. L'équipage est formé aux premiers secours et au transport de patients.",
-      "Transfert entre deux établissements, prise en charge en urgence ou transport allongé vers une consultation : nous intervenons à Casablanca et dans sa région, de jour comme de nuit.",
-      "Par téléphone ou sur WhatsApp, vous nous indiquez l'adresse et l'état du patient. Nous envoyons le véhicule adapté le plus vite possible.",
+      "MedCare travaille avec un réseau d'ambulances réparties dans les quartiers de Casablanca et de sa région. Quand vous appelez, nous cherchons l'ambulance disponible la plus proche du patient, pour qu'elle arrive le plus vite possible.",
+      "Urgence, transfert entre deux hôpitaux, rendez-vous à la clinique ou retour à la maison : le véhicule dépend de l'état du patient. Il peut s'agir d'un transport sanitaire simple, d'une ambulance médicalisée ou d'une ambulance de réanimation, que nous organisons avec nos partenaires spécialisés.",
+      "Au téléphone ou sur WhatsApp, donnez-nous l'adresse du patient, la destination et son état. Nous vous disons le prix avant de confirmer.",
     ],
     highlightStat: { value: "24h/24", label: "7 jours sur 7" },
     advantages: [
-      { icon: "Zap", title: "Départ dès votre appel", body: "Nous envoyons une ambulance dès votre appel. Le délai d'arrivée dépend de votre adresse." },
-      { icon: "HeartPulse", title: "Équipage médicalisé", body: "Un ambulancier à bord et, pour les cas graves, un médecin et un infirmier." },
-      { icon: "ShieldCheck", title: "Matériel à bord", body: "Oxygène, défibrillateur, scope et brancard, selon le type de véhicule." },
+      { icon: "MapPin", title: "L'ambulance la plus proche", body: "Nous envoyons l'ambulance disponible la plus proche de l'adresse du patient." },
+      { icon: "HeartPulse", title: "Le bon véhicule", body: "Transport simple, avec oxygène, avec infirmier ou médicalisé, selon l'état du patient." },
+      { icon: "Wallet", title: "Prix donné avant le départ", body: "Le prix dépend du véhicule et du trajet. Vous le connaissez avant de confirmer." },
       { icon: "Clock", title: "Disponible 24h/24", body: "Nous répondons au téléphone à toute heure, 7 jours sur 7, à Casablanca et dans sa région." },
     ],
     details: {
       kind: "variants",
-      title: "Nos types de véhicules",
-      subtitle: "Le véhicule envoyé dépend de l'état du patient.",
+      title: "Les types d'ambulances",
+      subtitle: "Nous choisissons le véhicule selon l'état du patient et le trajet.",
       items: [
+        {
+          name: "Ambulance de transport sanitaire",
+          icon: "Ambulance",
+          body: "Pour un rendez-vous à l'hôpital ou à la clinique, un transfert entre deux établissements ou un retour à la maison.",
+          features: ["Ambulancier à bord", "Brancard et fauteuil", "Oxygène si besoin", "Infirmier à bord sur demande"],
+        },
         {
           name: "Ambulance médicalisée",
           icon: "Siren",
-          body: "Pour les urgences vitales, avec un médecin et un infirmier à bord.",
-          features: ["Médecin à bord", "Respirateur et scope", "Défibrillateur", "Médicaments d'urgence"],
+          body: "Avec le matériel médical pour surveiller et soigner le patient pendant le trajet. L'équipement et l'équipe dépendent du véhicule disponible.",
+          features: ["Médecin à bord", "Surveillance pendant le trajet", "Matériel médical", "Médicaments d'urgence"],
         },
         {
-          name: "Transport sanitaire",
-          icon: "Ambulance",
-          body: "Transport allongé vers une consultation, une hospitalisation ou pour un retour à domicile.",
-          features: ["Ambulancier à bord", "Brancard et fauteuil", "Oxygène", "Surveillance des constantes"],
+          name: "Ambulance de réanimation",
+          icon: "HeartPulse",
+          body: "Pour les cas graves qui demandent du matériel avancé, une surveillance continue et une équipe qualifiée.",
+          features: ["Équipe qualifiée", "Matériel de réanimation", "Surveillance continue", "Cas critiques"],
         },
         {
-          name: "Pédiatrique",
+          name: "Ambulance néonatale",
           icon: "Baby",
-          body: "Pour les nourrissons et les enfants, avec du matériel adapté à leur âge.",
-          features: ["Couveuse de transport", "Matériel pédiatrique", "Équipe habituée aux enfants", "Un parent peut accompagner"],
+          body: "Pour le transport des nouveau-nés, avec le matériel adapté et une équipe spécialisée.",
+          features: ["Nouveau-nés", "Matériel adapté", "Équipe spécialisée", "Un parent peut accompagner"],
         },
       ],
     },
     pricing: [
-      { name: "Transport sanitaire", price: "À partir de 600 DH", unit: "/ trajet urbain", features: ["Prise en charge en ville", "Ambulancier à bord", "Oxygène à bord", "Surveillance de base"] },
-      { name: "Ambulance médicalisée", price: "À partir de 1 500 DH", unit: "/ intervention", features: ["Médecin à bord", "Matériel de réanimation", "Médicaments d'urgence", "Transfert entre hôpitaux"], recommended: true },
-      { name: "Longue distance", price: "À partir de 8 DH", unit: "/ km", features: ["Transfert entre villes", "Au départ de Casablanca", "Tarif selon la distance", "Devis gratuit"] },
+      { name: "Transport simple en ville", price: "250 à 400 DH", unit: "/ trajet", features: ["Ambulancier à bord", "Dans Casablanca"] },
+      { name: "Transport avec oxygène", price: "Environ 500 DH", unit: "/ trajet", features: ["Oxygénothérapie pendant le trajet"] },
+      { name: "Transport avec infirmier", price: "600 à 700 DH", unit: "/ trajet", features: ["Infirmier diplômé à bord"] },
+      { name: "Ambulance médicalisée", price: "1 200 à 2 000 DH", unit: "/ transfert", features: ["Médecin et matériel de réanimation à bord"] },
+      { name: "Ambulance de réanimation", price: "À partir de 1 500 DH", unit: "/ transfert", features: ["Prix selon l'état du patient"] },
+      { name: "Ambulance néonatale", price: "Sur devis", unit: "", features: ["Selon l'équipe et le matériel"] },
+      { name: "Entre deux villes", price: "Sur devis", unit: "", features: ["Selon les kilomètres", "Un long trajet médicalisé peut dépasser 3 000 à 5 000 DH"] },
     ],
+    pricingNote:
+      "Le prix dépend du type d'ambulance, de la distance, de l'état du patient, du matériel et de l'équipe nécessaires. Avec une prescription médicale, la CNSS, la CNOPS ou votre mutuelle peuvent rembourser une partie ou la totalité des frais, selon votre contrat.",
     faq: [
-      { q: "Combien de temps pour qu'une ambulance arrive ?", a: "Le délai dépend de votre adresse et de la circulation. Nous envoyons l'ambulance dès votre appel et nous vous donnons une estimation au téléphone." },
-      { q: "Vos ambulances sont-elles médicalisées ?", a: "Oui. Selon la situation, nous envoyons un transport sanitaire avec ambulancier ou une ambulance médicalisée avec médecin et infirmier à bord." },
+      { q: "Combien de temps pour qu'une ambulance arrive ?", a: "Cela dépend de votre adresse et de la circulation. Nous cherchons l'ambulance disponible la plus proche et nous vous donnons une estimation au téléphone." },
+      { q: "Comment le prix est-il calculé ?", a: "Selon le point de départ, la destination, le type d'ambulance et l'état du patient. Nous vous donnons le prix avant de confirmer la réservation." },
       { q: "Intervenez-vous la nuit et les jours fériés ?", a: "Oui. Nous répondons 24h/24 et 7j/7, y compris le week-end et les jours fériés." },
-      { q: "Le transport est-il remboursé par mon assurance ?", a: "Cela dépend de votre contrat d'assurance. Posez-nous la question par téléphone ou sur WhatsApp, nous vous répondrons selon votre cas." },
+      { q: "Le transport est-il remboursé ?", a: "Il peut l'être, en partie ou en totalité, par la CNSS, la CNOPS ou votre mutuelle si vous avez une prescription médicale. Demandez une facture détaillée et vérifiez votre contrat." },
       { q: "Puis-je accompagner mon proche dans l'ambulance ?", a: "Le plus souvent, oui : un proche peut monter à bord. L'équipage décide selon l'état du patient." },
     ],
   },
@@ -161,10 +181,11 @@ export const services: ServiceData[] = [
       ],
     },
     pricing: [
-      { name: "Consultation jour", price: "À partir de 300 DH", unit: "/ visite", features: ["Examen clinique", "Ordonnance incluse", "Compte-rendu", "De 7h à 20h"] },
-      { name: "Consultation nuit / férié", price: "À partir de 500 DH", unit: "/ visite", features: ["Disponible 24h/24", "Week-ends et jours fériés", "Médecin diplômé", "Ordonnance incluse"], recommended: true },
-      { name: "Suivi chronique", price: "À partir de 250 DH", unit: "/ visite", features: ["Visites régulières", "Lien avec votre spécialiste", "Compte-rendu à chaque visite", "Devis gratuit"] },
+      { name: "Visite de jour", price: "300 à 600 DH", unit: "/ visite", features: ["De 8h à 20h", "Examen clinique", "Ordonnance si besoin", "Compte-rendu"] },
+      { name: "Nuit, week-end et jour férié", price: "400 à 900 DH", unit: "/ visite", features: ["Disponible 24h/24", "Prix selon l'heure et l'urgence", "Médecin diplômé", "Ordonnance si besoin"], recommended: true },
+      { name: "Actes en plus", price: "150 à 300 DH", unit: "/ acte", features: ["Injection ou perfusion", "ECG", "Soins infirmiers", "Ajoutés au prix de la visite"] },
     ],
+    pricingNote: "Le prix dépend de l'heure de la visite et de votre quartier. Nous vous le donnons au téléphone avant d'envoyer le médecin.",
     faq: [
       { q: "En combien de temps un médecin peut-il arriver ?", a: "Cela dépend de votre adresse, de l'heure et des médecins disponibles. Nous vous donnons une estimation quand vous appelez." },
       { q: "Le médecin peut-il prescrire des médicaments ?", a: "Oui. Après l'examen, le médecin vous remet une ordonnance et, si besoin, un compte-rendu de consultation." },
@@ -176,11 +197,11 @@ export const services: ServiceData[] = [
   // ───────────────────────── 3. INFIRMIÈRE À DOMICILE ─────────────────────
   {
     slug: "infirmiere-domicile",
-    name: "Infirmière à domicile",
+    name: "Soins infirmiers à domicile",
     tagline: "Des soins infirmiers réalisés chez vous par des infirmiers diplômés.",
     icon: "Syringe",
     description: [
-      "Nos infirmières et infirmiers diplômés se déplacent chez vous pour réaliser les soins prescrits par votre médecin.",
+      "MedCare vous envoie une infirmière ou un infirmier qualifié pour les soins dont vous avez besoin, chez vous, adaptés à votre état de santé.",
       "Pansements, injections, perfusions, soins après une opération ou surveillance de la tension : l'infirmier suit la prescription de votre médecin.",
       "Ce service convient aux personnes à mobilité réduite, aux patients en convalescence et à ceux qui préfèrent être soignés chez eux.",
     ],
@@ -192,15 +213,20 @@ export const services: ServiceData[] = [
       { icon: "ClipboardList", title: "Lien avec votre médecin", body: "L'infirmier applique la prescription et peut informer votre médecin traitant des soins réalisés." },
     ],
     details: {
-      kind: "actes",
-      title: "Nos actes infirmiers",
-      subtitle: "Les soins prescrits, réalisés à votre domicile.",
-      items: [
-        { name: "Pansements", body: "Pansements simples ou complexes, soins de plaies et d'escarres." },
-        { name: "Injections", body: "Injections intramusculaires, sous-cutanées et intraveineuses, sur prescription." },
-        { name: "Perfusions", body: "Pose, surveillance et retrait de perfusions à domicile." },
-        { name: "Soins post-opératoires", body: "Après une opération : pansements, ablation de fils et surveillance." },
-        { name: "Surveillance de la tension", body: "Mesure de la tension artérielle, du pouls et des autres constantes." },
+      kind: "groups",
+      title: "Les soins infirmiers à domicile",
+      subtitle: "Les soins que nos infirmiers réalisent chez vous, sur prescription quand elle est nécessaire.",
+      groups: [
+        { name: "Injections et perfusions", icon: "Syringe", items: ["Injections intramusculaires (IM)", "Injections sous-cutanées (SC)", "Injections intraveineuses (IV)", "Perfusions et traitements prescrits"] },
+        { name: "Pansements et plaies", icon: "Plaster", items: ["Pansements simples et complexes", "Plaies chirurgicales", "Brûlures", "Prévention et soin des escarres", "Pansements spécialisés"] },
+        { name: "Thérapie par pression négative (VAC)", icon: "Dropper", items: ["Plaies complexes", "Suivi du dispositif VAC", "Changement des pansements VAC", "Suivi de l'évolution de la plaie"] },
+        { name: "Vitaminothérapie", icon: "Pill", items: ["Vitamines injectables", "Perfusions de vitamines sur indication médicale", "Surveillance pendant le traitement"] },
+        { name: "Surveillance des constantes", icon: "Activity", items: ["Tension artérielle", "Glycémie", "Température", "Saturation en oxygène (SpO2)", "Pouls et fréquence respiratoire"] },
+        { name: "Après une opération", icon: "ClipboardList", items: ["Suivi après l'intervention", "Soin des cicatrices et des plaies", "Surveillance de l'état général", "Application des consignes du chirurgien"] },
+        { name: "Personnes âgées et alitées", icon: "Accessibility", items: ["Hygiène et confort", "Aide à la mobilisation", "Prévention des escarres", "Accompagnement des patients dépendants"] },
+        { name: "Maladies chroniques", icon: "HeartPulse", items: ["Suivi du diabète", "Suivi de l'hypertension", "Maladies cardiaques et respiratoires"] },
+        { name: "Soins respiratoires", icon: "Stethoscope", items: ["Surveillance respiratoire", "Suivi de l'oxygénothérapie prescrite", "Aspiration des sécrétions, sur indication"] },
+        { name: "Soins spécialisés", icon: "ShieldPlus", items: ["Sondes urinaires", "Stomies", "Nutrition entérale", "Soins palliatifs et accompagnement"] },
       ],
     },
     pricing: [
@@ -475,6 +501,98 @@ export const services: ServiceData[] = [
       { q: "Peut-on combiner plusieurs programmes ?", a: "Oui. Les visites régulières, l'aide quotidienne et la télésurveillance peuvent être associées." },
       { q: "Que se passe-t-il en cas de chute ou de malaise ?", a: "Appelez-nous, nous répondons 24h/24. Nous envoyons une équipe le plus vite possible selon votre adresse pour évaluer la situation et, si besoin, orienter votre proche vers l'hôpital." },
       { q: "L'objectif est-il de maintenir la personne à domicile ?", a: "Oui. Nous cherchons à ce que votre proche garde son autonomie et puisse rester chez lui en sécurité." },
+    ],
+  },
+  // ───────────────────────── 10. KINÉSITHÉRAPIE ───────────────────────────
+  {
+    slug: "kinesitherapie-domicile",
+    name: "Kinésithérapie à domicile",
+    tagline: "Vos séances de rééducation chez vous, avec un kinésithérapeute qualifié.",
+    icon: "Stretching",
+    description: [
+      "Un kinésithérapeute vient chez vous pour les séances de rééducation. Le patient retrouve sa mobilité sans avoir à se déplacer, ce qui compte quand il marche mal ou sort d'une opération.",
+      "Il intervient après un AVC, une fracture, une entorse ou une prothèse, pour les douleurs du dos et des articulations, pour la respiration et pour l'équilibre des personnes âgées.",
+      "Une ordonnance est nécessaire. Elle peut venir de votre médecin traitant, d'un orthopédiste ou d'un neurologue.",
+    ],
+    highlightStat: { value: "À domicile", label: "Sur ordonnance" },
+    advantages: [
+      { icon: "Home", title: "Sans trajet", body: "Les séances ont lieu chez vous, utile quand le patient se déplace difficilement." },
+      { icon: "BadgeCheck", title: "Kinésithérapeutes qualifiés", body: "Les séances sont faites par des kinésithérapeutes diplômés." },
+      { icon: "FileText", title: "Sur ordonnance", body: "Le kinésithérapeute suit la prescription de votre médecin." },
+      { icon: "Calendar", title: "Séances planifiées", body: "Nous fixons les jours et les heures avec vous, selon le nombre de séances prescrites." },
+    ],
+    details: {
+      kind: "groups",
+      title: "La rééducation à domicile",
+      subtitle: "Les situations que nos kinésithérapeutes prennent en charge chez vous.",
+      groups: [
+        { name: "Après un AVC", icon: "HeartPulse", items: ["Équilibre et marche", "Motricité du bras et de la main", "Retour à l'autonomie"] },
+        { name: "Après une opération", icon: "ClipboardList", items: ["Prothèse de hanche ou de genou", "Chirurgie orthopédique", "Reprise progressive des mouvements"] },
+        { name: "Fractures et blessures", icon: "BoneBroken", items: ["Après une fracture (poignet, cheville, fémur)", "Entorses", "Reprise de l'appui"] },
+        { name: "Rééducation neurologique", icon: "Activity", items: ["Maladies neurodégénératives", "Troubles de l'équilibre", "Maintien de la mobilité"] },
+        { name: "Kinésithérapie respiratoire", icon: "Stethoscope", items: ["Encombrement bronchique", "Bronchiolite du nourrisson", "Maladies respiratoires chroniques"] },
+        { name: "Personnes âgées", icon: "Walking", items: ["Prévention des chutes", "Équilibre et marche", "Perte d'autonomie liée à l'âge"] },
+        { name: "Douleurs", icon: "Stretching", items: ["Douleurs du dos (lombalgies, sciatique)", "Douleurs du cou (cervicalgies)", "Douleurs musculaires et articulaires"] },
+      ],
+    },
+    pricing: [
+      { name: "Séance à domicile", price: "150 à 500 DH", unit: "/ séance", features: ["30 à 60 minutes", "Prix selon le soin et la durée", "Sur ordonnance", "Kinésithérapeute diplômé"], recommended: true },
+      { name: "Frais de déplacement", price: "50 à 100 DH", unit: "/ visite", features: ["Selon votre quartier", "Parfois compris dans la séance", "Indiqués avant la première séance"] },
+    ],
+    pricingNote:
+      "Avec l'ordonnance, vous pouvez déposer un dossier de remboursement à la CNSS, à la CNOPS ou à votre mutuelle si votre contrat couvre ces soins.",
+    faq: [
+      { q: "Faut-il une ordonnance ?", a: "Oui. Votre médecin traitant, un orthopédiste ou un neurologue la rédige. Elle précise en général que les soins doivent avoir lieu à domicile." },
+      { q: "Combien de temps dure une séance ?", a: "Entre 30 et 60 minutes, selon le soin et l'état du patient." },
+      { q: "Combien de séances faut-il ?", a: "Le nombre de séances figure sur l'ordonnance. Le kinésithérapeute vous dit après le premier bilan comment il compte avancer." },
+      { q: "Les séances sont-elles remboursées ?", a: "Elles peuvent l'être par la CNSS, la CNOPS ou votre mutuelle, avec l'ordonnance, si votre contrat couvre les soins à domicile." },
+    ],
+  },
+
+  // ─────────────────────────── 11. ORTHOPHONIE ────────────────────────────
+  {
+    slug: "orthophonie-domicile",
+    name: "Orthophonie à domicile",
+    tagline: "Des séances d'orthophonie chez vous, pour les enfants comme pour les adultes.",
+    icon: "UserSpeak",
+    description: [
+      "Un orthophoniste vient chez vous pour évaluer et rééduquer les troubles de la parole, du langage, de la voix, de la communication et de la déglutition.",
+      "Le suivi commence par un bilan orthophonique : l'orthophoniste évalue le patient, pose un diagnostic et prépare un programme de séances adapté.",
+      "Les séances à domicile conviennent aux enfants, aux adultes et aux personnes âgées qui ont du mal à se déplacer, ou quand il vaut mieux travailler dans leur cadre de tous les jours.",
+    ],
+    highlightStat: { value: "À domicile", label: "Enfants et adultes" },
+    advantages: [
+      { icon: "Home", title: "Dans son cadre de vie", body: "L'enfant ou l'adulte travaille chez lui, sans trajet ni salle d'attente." },
+      { icon: "BadgeCheck", title: "Orthophonistes qualifiés", body: "Les séances sont faites par des orthophonistes diplômés." },
+      { icon: "Translation", title: "La langue de la maison", body: "Dites-nous la langue parlée à la maison. Nous cherchons un orthophoniste qui la parle." },
+      { icon: "FileText", title: "Bilan puis séances", body: "Un bilan pour commencer, puis un programme de séances adapté au patient." },
+    ],
+    details: {
+      kind: "groups",
+      title: "Ce que l'orthophoniste prend en charge",
+      subtitle: "Pour les enfants, les adultes et les personnes âgées.",
+      groups: [
+        { name: "Langage de l'enfant", icon: "Baby", items: ["Retard de parole et de langage", "Prononciation et articulation", "Bégaiement", "Stimulation précoce"] },
+        { name: "Lecture et écriture", icon: "FileText", items: ["Dyslexie", "Dysorthographie", "Dyscalculie", "Difficultés liées au TDAH"] },
+        { name: "Après un AVC", icon: "HeartPulse", items: ["Aphasie", "Dysarthrie", "Communication et mémoire", "Après un traumatisme crânien"] },
+        { name: "Maladies neurodégénératives", icon: "Activity", items: ["Maladie d'Alzheimer", "Maintien de la communication", "Exercices de mémoire"] },
+        { name: "Déglutition", icon: "Dropper", items: ["Difficultés à avaler (dysphagie)", "Après un AVC ou chez la personne âgée", "Troubles de l'oralité du jeune enfant", "Selon la spécialité de l'orthophoniste"] },
+        { name: "Voix et visage", icon: "UserSpeak", items: ["Troubles de la voix (dysphonie)", "Paralysie faciale", "Suites d'une fente labio-palatine"] },
+        { name: "Communication", icon: "Chat", items: ["Trouble du spectre de l'autisme", "Trisomie 21", "Polyhandicap"] },
+      ],
+    },
+    pricing: [
+      { name: "Bilan orthophonique", price: "Sur devis", unit: "", features: ["1 heure à 1 h 30", "Évaluation et diagnostic", "Programme de séances"] },
+      { name: "Séance à domicile", price: "200 à 400 DH", unit: "/ séance", features: ["30 à 45 minutes", "Selon l'âge et la fatigue du patient", "Enfants et adultes"], recommended: true },
+      { name: "Frais de déplacement", price: "20 à 100 DH", unit: "/ visite", features: ["Selon la distance", "Indiqués avant la première séance"] },
+    ],
+    pricingNote:
+      "Pour un remboursement par la CNSS, la CNOPS ou une assurance privée, il faut une ordonnance d'un médecin (généraliste, pédiatre, neurologue ou ORL).",
+    faq: [
+      { q: "Faut-il une ordonnance ?", a: "Pour être remboursé, oui. Un généraliste, un pédiatre, un neurologue ou un ORL peut la rédiger." },
+      { q: "Combien de temps dure une séance ?", a: "Entre 30 et 45 minutes selon l'âge et la fatigue du patient. Le premier bilan dure de 1 heure à 1 h 30." },
+      { q: "Dans quelle langue se passent les séances ?", a: "Dites-nous la langue parlée à la maison (darija, arabe, français ou amazigh). Nous cherchons un orthophoniste qui la parle." },
+      { q: "Vous occupez-vous aussi des adultes ?", a: "Oui. Après un AVC, un traumatisme crânien, ou pour des difficultés à avaler chez une personne âgée, l'orthophoniste vient à domicile." },
     ],
   },
 ];

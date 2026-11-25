@@ -68,7 +68,7 @@ function ServiceCard({ service }: { service: CatalogService }) {
   );
 }
 
-// All nine services, visible at once, each led by a large photo so a visitor
+// All the services, visible at once, each led by a large photo so a visitor
 // recognises the situation before reading. One column on phones, then a grid.
 export function Services() {
   const { t } = useI18n();

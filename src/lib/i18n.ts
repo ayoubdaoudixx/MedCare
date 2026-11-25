@@ -2,7 +2,7 @@ export type Lang = "fr" | "ar";
 
 // Copy rules for this file:
 // - Only facts MedCare has confirmed: the phone number, WhatsApp, the email,
-//   the nine services, 24/7 availability and the free quote.
+//   the services listed in service-catalog.ts, 24/7 availability and the free quote.
 // - No patient counts, ratings, response times or testimonials until the
 //   client supplies real ones.
 // - Plain sentences. French uses "vous" for the visitor and "on" for MedCare.
@@ -67,7 +67,7 @@ export const dictionaries = {
     hs_v4: "Merci beaucoup.",
     sp_1: "Bonjour, je voudrais une prise de sang à domicile demain matin.",
     sp_3: "Hay Hassani, vers 8h.",
-    hero_all: "Voir les 9 services",
+    hero_all: "Voir les 11 services",
     hero_img_alt: "Une infirmière MedCare en tenue blanche arrive à la porte d'une patiente",
     hero_chat_in: "Bonjour, ma mère a besoin d'une infirmière ce soir.",
     hero_chat_out: "Bonjour. Donnez-nous l'adresse et l'heure, on s'en occupe.",
@@ -87,7 +87,7 @@ export const dictionaries = {
 
     // Services
     sv_eyebrow: "Nos services",
-    sv_h2: "Neuf services, un seul numéro",
+    sv_h2: "Onze services, un seul numéro",
     sv_p: "Dites-nous ce qu'il vous faut. On vous envoie la bonne personne.",
     sv_urgent: "Urgence",
     sv_link: "Voir le service",
@@ -111,6 +111,10 @@ export const dictionaries = {
     s8_d: "Une équipe médicale sur place pour vos événements et vos chantiers.",
     s9_t: "Soins aux personnes âgées",
     s9_d: "Aide quotidienne et suivi médical pour vos parents.",
+    s10_t: "Kinésithérapie à domicile",
+    s10_d: "Rééducation chez vous après un AVC, une opération ou une fracture.",
+    s11_t: "Orthophonie à domicile",
+    s11_d: "Parole, langage et déglutition, pour les enfants et les adultes.",
 
     // Emergency band
     em_h2: "Une urgence ? Appelez, n'écrivez pas.",
@@ -229,6 +233,8 @@ export const dictionaries = {
     sh7: "Rapatriement",
     sh8: "Événement",
     sh9: "Personne âgée",
+    sh10: "Kinésithérapie",
+    sh11: "Orthophonie",
 
     // Statement
     statement:
@@ -299,7 +305,7 @@ export const dictionaries = {
     hs_v4: "شكراً جزيلاً.",
     sp_1: "السلام عليكم، أريد تحليل الدم في المنزل غداً صباحاً.",
     sp_3: "الحي الحسني، حوالي الثامنة صباحاً.",
-    hero_all: "عرض الخدمات التسع",
+    hero_all: "عرض الخدمات الإحدى عشرة",
     hero_img_alt: "ممرضة ميدكير بلباس أبيض تصل إلى باب بيت مريضة",
     hero_chat_in: "السلام عليكم، والدتي تحتاج إلى ممرضة هذا المساء.",
     hero_chat_out: "وعليكم السلام. أعطونا العنوان والوقت، ونتكفل بالباقي.",
@@ -318,7 +324,7 @@ export const dictionaries = {
     q4: "مرافِقة للمريض",
 
     sv_eyebrow: "خدماتنا",
-    sv_h2: "تسع خدمات برقم واحد",
+    sv_h2: "إحدى عشرة خدمة برقم واحد",
     sv_p: "أخبرونا بما تحتاجون، ونرسل إليكم الشخص المناسب.",
     sv_urgent: "مستعجل",
     sv_link: "تفاصيل الخدمة",
@@ -342,6 +348,10 @@ export const dictionaries = {
     s8_d: "فريق طبي حاضر في تظاهراتكم وفي أوراش البناء.",
     s9_t: "رعاية كبار السن",
     s9_d: "مساعدة يومية ومتابعة طبية لوالديكم.",
+    s10_t: "الترويض الطبي في المنزل",
+    s10_d: "إعادة التأهيل في بيتكم بعد جلطة أو عملية أو كسر.",
+    s11_t: "تقويم النطق في المنزل",
+    s11_d: "النطق واللغة والبلع، للأطفال وللكبار.",
 
     em_h2: "حالة مستعجلة؟ اتصلوا ولا تكتبوا.",
     em_p: "عبر الهاتف نقيّم الحالة ونرسل سيارة إسعاف أو طبيباً.",
@@ -452,6 +462,8 @@ export const dictionaries = {
     sh7: "نقل بين المدن",
     sh8: "تغطية تظاهرة",
     sh9: "كبار السن",
+    sh10: "الترويض",
+    sh11: "تقويم النطق",
 
     statement: "حين يمرض أحد أقاربكم، لا تحتاجون إلى البحث. تتصلون، ويأتي الشخص المناسب إلى بيتكم.",
 

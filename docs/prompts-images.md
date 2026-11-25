@@ -72,7 +72,7 @@ She gives the care.
 >
 > Not European, not British, not American. No fair or pink skin, no blonde or light brown hair, no blue or green eyes, no freckles. No brick house, no pitched tile roof, no suburban lawn or garden path, no radiator, no European living room.
 
-## 3. The nine services
+## 3. The services
 
 Format: **landscape 3:2, 1536 × 1024**. File names stay as they are in `public/`, so nothing changes in the code. Each prompt is complete: copy it whole.
 
@@ -247,6 +247,42 @@ Soins aux personnes âgées · رعاية كبار السن
 > Landscape 3:2, medium shot at eye level, 35mm lens. The faces and the walking frame sit inside the central 60% of the frame; the edges and both top corners stay calm and empty. Documentary photograph, natural light, real skin texture, a candid moment, nobody looks at the camera. Colors: white, navy, soft blue, warm wood and brass.
 >
 > Use the attached MedCare logo exactly as provided, small, embroidered on the left chest of the white uniform. Do not redraw it or change its letters. No other readable text anywhere in the picture: no signs, no number plates, no writing on screens.
+>
+> Not European, not American. No fair or pink skin, no blonde or light brown hair, no blue or green eyes. No brick houses, pitched roofs or lawns. No tourist Morocco: no camels, fez hats, souk stalls, blue-painted walls or red clay walls. No garbled lettering, no extra fingers, no plastic skin.
+
+### `service-kinesitherapie-domicile.webp`
+
+Kinésithérapie à domicile · الترويض الطبي في المنزل
+
+> Photograph taken in Casablanca, Morocco. Every person in the picture is Moroccan, with North African (Arab and Amazigh) features. In this picture the service is a physiotherapy session at home after a knee operation.
+>
+> Morning light from a tall window with a white lace curtain, in a Casablanca living room with a low Moroccan sofa (sedari) in navy and cream fabric. A Moroccan woman of about 60, in a soft grey house dress and a loose beige headscarf, sits on the edge of the sofa with her right leg stretched out on a cushion. A physiotherapist kneels in front of her, one hand under her heel and the other just above her knee, guiding the leg up slowly. She is concentrating, he is saying something encouraging.
+>
+> The physiotherapist is a Moroccan man of 35: short black hair, trimmed beard, warm brown eyes, olive skin. He wears a white short-sleeved medical polo and navy trousers.
+>
+> One true detail: a pair of aluminium crutches leaning against the sofa, and on the low table a glass of mint tea and a folded elastic exercise band.
+>
+> Landscape 3:2, medium shot at eye level, 35mm lens. The faces and the hands sit inside the central 60% of the frame; the edges and both top corners stay calm and empty. Documentary photograph, natural light, real skin texture, a candid moment, nobody looks at the camera. Colors: white, navy, soft blue, warm wood and brass.
+>
+> Use the attached MedCare logo exactly as provided, small, embroidered on the left chest of the white uniform. Do not redraw it or change its letters. No other readable text anywhere in the picture: no signs, no number plates, no writing on screens or cards.
+>
+> Not European, not American. No fair or pink skin, no blonde or light brown hair, no blue or green eyes. No brick houses, pitched roofs or lawns. No tourist Morocco: no camels, fez hats, souk stalls, blue-painted walls or red clay walls. No garbled lettering, no extra fingers, no plastic skin.
+
+### `service-orthophonie-domicile.webp`
+
+Orthophonie à domicile · تقويم النطق في المنزل
+
+> Photograph taken in Casablanca, Morocco. Every person in the picture is Moroccan, with North African (Arab and Amazigh) features. In this picture the service is a speech therapy session for a child at home.
+>
+> Afternoon light in a Casablanca living room, at a small wooden table near a window. A Moroccan boy of about 5, in a navy sweatshirt, sits facing a speech therapist and copies the shape of her mouth as she says a sound, both lips rounded, his eyes fixed on her. Picture cards with simple drawings (an apple, a cat, a house) lie on the table, with no letters on them. His mother sits a little behind him on the sofa, watching and smiling.
+>
+> The speech therapist is a Moroccan woman of 30: light olive-brown skin, dark brown eyes, a calm and kind face. She wears a white hijab wrapped simply around her face and a white short-sleeved tunic. She leans toward the child at his eye level.
+>
+> One true detail: a small handheld mirror on the table that the child uses to watch his own mouth, and a colourful cushion with a Moroccan pattern on the sofa.
+>
+> Landscape 3:2, medium shot at eye level, 35mm lens. The faces and the hands sit inside the central 60% of the frame; the edges and both top corners stay calm and empty. Documentary photograph, natural light, real skin texture, a candid moment, nobody looks at the camera. Colors: white, navy, soft blue, warm wood and brass.
+>
+> Use the attached MedCare logo exactly as provided, small, embroidered on the left chest of the white uniform. Do not redraw it or change its letters. No other readable text anywhere in the picture: no signs, no number plates, no writing on screens or cards.
 >
 > Not European, not American. No fair or pink skin, no blonde or light brown hair, no blue or green eyes. No brick houses, pitched roofs or lawns. No tourist Morocco: no camels, fez hats, souk stalls, blue-painted walls or red clay walls. No garbled lettering, no extra fingers, no plastic skin.
 

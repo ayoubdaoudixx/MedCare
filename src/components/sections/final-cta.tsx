@@ -10,7 +10,6 @@ import { ScrollReveal } from "@/components/ui/scroll-reveal";
 import { CallLink, WhatsAppLink, useWhatsAppMessage } from "@/components/ui/cta";
 import { setSharedPosition, useSharedPosition } from "@/lib/position-store";
 
-const SHORT_LABELS: DictKey[] = ["sh1", "sh2", "sh3", "sh4", "sh5", "sh6", "sh7", "sh8", "sh9"];
 const WHO: { label: DictKey; line: DictKey }[] = [
   { label: "rb_me", line: "rb_msg_me" },
   { label: "rb_relative", line: "rb_msg_relative" },
@@ -185,7 +184,7 @@ export function FinalCta({ defaultService }: { defaultService?: string }) {
                 selected={services}
                 onToggle={toggleService}
                 columns="grid-cols-2 sm:grid-cols-3"
-                options={SERVICE_CATALOG.map((s, i) => ({ value: s.slug, label: t(SHORT_LABELS[i]) }))}
+                options={SERVICE_CATALOG.map((s) => ({ value: s.slug, label: t(s.short) }))}
               />
             </Block>
 

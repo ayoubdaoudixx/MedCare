@@ -8,7 +8,7 @@ import { SERVICE_CATALOG } from "@/lib/service-catalog";
 import { AppIcon } from "@/components/ui/app-icon";
 import { WhatsAppIcon } from "@/components/ui/social-icons";
 
-// Footer: the contact details and the nine service pages, nothing else.
+// Footer: the contact details and the service pages, nothing else.
 // The bottom padding keeps the last line clear of the fixed call bar on phones.
 export function Footer() {
   const { t } = useI18n();

@@ -18,20 +18,8 @@ import { AppIcon } from "@/components/ui/app-icon";
 import { CallLink, WhatsAppLink } from "@/components/ui/cta";
 import { FinalCta } from "@/components/sections/final-cta";
 
-// Photo shown in the hero of each service page, keyed by slug. The alt texts
-// live in service-page-copy.ts, next to the other interface strings.
-const SERVICE_PHOTOS: Record<string, string> = {
-  "ambulance": "/service-ambulance.webp",
-  "medecin-domicile": "/service-medecin-domicile.webp",
-  "infirmiere-domicile": "/service-infirmiere-domicile.webp",
-  "garde-malade": "/service-garde-malade.webp",
-  "teleconsultation": "/service-teleconsultation.webp",
-  "prelevement-analyses": "/service-prelevement-analyses.webp",
-  "rapatriement": "/service-rapatriement.webp",
-  "equipe-evenementielle": "/service-equipe-evenementielle.webp",
-  "personne-agee": "/service-personne-agee.webp",
-};
-
+// The hero photo is the one on the home page card. The alt texts live in
+// service-page-copy.ts, next to the other interface strings.
 const FALLBACK_PHOTO = "/service-infirmiere-domicile.webp";
 
 const CARD = "rounded-2xl bg-white ring-1 ring-line";
@@ -98,11 +86,12 @@ export function ServicePage({ service: source }: { service: ServiceData }) {
   const copy = SERVICE_PAGE_COPY[lang];
   const urgent = !!service.urgent;
   const photoAlts: Readonly<Record<string, string>> = copy.photoAlt;
+  const card = SERVICE_CATALOG.find((item) => item.slug === service.slug);
   const photo = {
-    src: SERVICE_PHOTOS[service.slug] ?? FALLBACK_PHOTO,
+    src: card?.image ?? FALLBACK_PHOTO,
     alt: photoAlts[service.slug] ?? copy.photoAltFallback,
     // Same crop point as on the home page cards.
-    focus: SERVICE_CATALOG.find((item) => item.slug === service.slug)?.focus ?? "50% 40%",
+    focus: card?.focus ?? "50% 40%",
   };
   const pricingDisclaimer = lang === "ar" ? PRICING_DISCLAIMER_AR : PRICING_DISCLAIMER;
   const whatsappMessage = t("wa_service", { service: service.name });
@@ -252,40 +241,58 @@ export function ServicePage({ service: source }: { service: ServiceData }) {
               <p className="text-lead mt-4 text-ink-soft">{pricingDisclaimer}</p>
             </ScrollReveal>
 
-            <ScrollReveal stagger className="mt-8 grid gap-4 lg:mt-12 lg:grid-cols-3 lg:gap-5">
-              {service.pricing.map((tier) => (
-                <div
-                  key={tier.name}
-                  className="flex flex-col rounded-2xl bg-white p-6 ring-1 ring-line"
-                >
-                  <h3 className="text-lg">{tier.name}</h3>
-                  <p className="mt-3 flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5">
-                    <span className="text-[1.375rem] font-semibold leading-tight tracking-tight text-ink rtl:tracking-normal">
-                      {tier.price}
-                    </span>
-                    {tier.unit && <span className="text-sm text-muted-text">{tier.unit}</span>}
-                  </p>
-                  <ul className="mt-5 flex-1 space-y-2.5 border-t border-line pt-5">
-                    {tier.features.map((feature) => (
-                      <li key={feature} className="flex items-start gap-2.5 text-[0.9375rem] text-ink-soft">
-                        <Check className="mt-1 size-4 shrink-0 text-brand" strokeWidth={2.5} aria-hidden="true" />
-                        <span>{feature}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <WhatsAppLink
-                    place="service-pricing"
-                    variant="outline"
-                    message={copy.quoteMessage
-                      .replace("{service}", service.name)
-                      .replace("{tier}", tier.name)}
-                    className="mt-6 w-full"
+            {service.pricing.length > 3 ? (
+              <PriceList service={service} />
+            ) : (
+              <ScrollReveal
+                stagger
+                className={cn(
+                  "mt-8 grid gap-4 lg:mt-12 lg:gap-5",
+                  service.pricing.length === 2 ? "lg:grid-cols-2 lg:max-w-4xl" : "lg:grid-cols-3"
+                )}
+              >
+                {service.pricing.map((tier) => (
+                  <div
+                    key={tier.name}
+                    className="flex flex-col rounded-2xl bg-white p-6 ring-1 ring-line"
                   >
-                    {copy.quoteCta}
-                  </WhatsAppLink>
-                </div>
-              ))}
-            </ScrollReveal>
+                    <h3 className="text-lg">{tier.name}</h3>
+                    <p className="mt-3 flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5">
+                      <span className="num text-[1.375rem] font-semibold leading-tight tracking-tight text-ink rtl:tracking-normal">
+                        {tier.price}
+                      </span>
+                      {tier.unit && <span className="text-sm text-muted-text">{tier.unit}</span>}
+                    </p>
+                    <ul className="mt-5 flex-1 space-y-2.5 border-t border-line pt-5">
+                      {tier.features.map((feature) => (
+                        <li key={feature} className="flex items-start gap-2.5 text-[0.9375rem] text-ink-soft">
+                          <Check className="mt-1 size-4 shrink-0 text-brand" strokeWidth={2.5} aria-hidden="true" />
+                          <span>{feature}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    <WhatsAppLink
+                      place="service-pricing"
+                      variant="outline"
+                      message={copy.quoteMessage
+                        .replace("{service}", service.name)
+                        .replace("{tier}", tier.name)}
+                      className="mt-6 w-full"
+                    >
+                      {copy.quoteCta}
+                    </WhatsAppLink>
+                  </div>
+                ))}
+              </ScrollReveal>
+            )}
+
+            {service.pricingNote && (
+              <ScrollReveal>
+                <p className="mt-6 max-w-[70ch] text-[0.9375rem] leading-relaxed text-ink-soft lg:mt-8">
+                  {service.pricingNote}
+                </p>
+              </ScrollReveal>
+            )}
           </div>
         </section>
 
@@ -434,6 +441,31 @@ function ServiceDetailsBlock({ service }: { service: ServiceData }) {
     );
   }
 
+  if (d.kind === "groups") {
+    return (
+      <ScrollReveal stagger className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+        {d.groups.map((group) => (
+          <div key={group.name} className={cn(CARD, "p-5 lg:p-6")}>
+            <div className="flex items-center gap-3">
+              <span className={ICON_TILE}>
+                <AppIcon name={group.icon} className="size-6" />
+              </span>
+              <h3 className={CARD_TITLE}>{group.name}</h3>
+            </div>
+            <ul className="mt-4 space-y-2 border-t border-line pt-4">
+              {group.items.map((item) => (
+                <li key={item} className="flex items-start gap-2.5 text-[0.9375rem] text-ink-soft">
+                  <Check className="mt-1 size-4 shrink-0 text-brand" strokeWidth={2.5} aria-hidden="true" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </ScrollReveal>
+    );
+  }
+
   // d.kind === "analyses"
   return (
     <div className="space-y-3 lg:space-y-5">
@@ -457,5 +489,44 @@ function ServiceDetailsBlock({ service }: { service: ServiceData }) {
         </div>
       </ScrollReveal>
     </div>
+  );
+}
+
+// A long price list (the ambulance has seven): one row per price, so the
+// amounts line up and a phone shows them without endless cards.
+function PriceList({ service }: { service: ServiceData }) {
+  const { lang, t } = useI18n();
+  const copy = SERVICE_PAGE_COPY[lang];
+
+  return (
+    <ScrollReveal className="mt-8 lg:mt-12">
+      <ul className="divide-y divide-line overflow-hidden rounded-2xl bg-white ring-1 ring-line">
+        {service.pricing.map((tier) => (
+          <li
+            key={tier.name}
+            className="grid gap-x-6 gap-y-1 px-5 py-4 sm:grid-cols-[1fr_auto] sm:items-center sm:px-6 sm:py-5"
+          >
+            <div>
+              <h3 className={CARD_TITLE}>{tier.name}</h3>
+              {tier.features.length > 0 && (
+                <p className="mt-0.5 text-[0.9375rem] text-ink-soft">{tier.features.join(" · ")}</p>
+              )}
+            </div>
+            <p className="flex flex-wrap items-baseline gap-x-1.5 sm:justify-end sm:text-end">
+              <span className="num text-[1.1875rem] font-semibold text-ink">{tier.price}</span>
+              {tier.unit && <span className="text-sm text-muted-text">{tier.unit}</span>}
+            </p>
+          </li>
+        ))}
+      </ul>
+      <WhatsAppLink
+        place="service-pricing"
+        variant="outline"
+        message={t("wa_service", { service: service.name })}
+        className="mt-5 w-full sm:w-auto"
+      >
+        {copy.quoteCta}
+      </WhatsAppLink>
+    </ScrollReveal>
   );
 }
