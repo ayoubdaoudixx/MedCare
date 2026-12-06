@@ -17,6 +17,9 @@ type ServicePageCopy = {
   quoteCta: string;
   /** WhatsApp message typed in advance when asking for a quote on one tier. */
   quoteMessage: string;
+  /** Labels of the arrows that slide a long row of price cards. */
+  pricePrev: string;
+  priceNext: string;
   bookingHeading: string;
   // Booking happens by phone or on WhatsApp only: there is no app and no form.
   bookingSteps: readonly { title: string; body: string }[];
@@ -41,6 +44,8 @@ export const SERVICE_PAGE_COPY = {
     pricingHeading: "Tarifs indicatifs",
     quoteCta: "Demander un devis",
     quoteMessage: "Bonjour MedCare, je voudrais un devis pour : {service}, {tier}.",
+    pricePrev: "Tarifs précédents",
+    priceNext: "Tarifs suivants",
     bookingHeading: "Comment réserver",
     bookingSteps: [
       {
@@ -89,6 +94,8 @@ export const SERVICE_PAGE_COPY = {
     pricingHeading: "أثمنة تقريبية",
     quoteCta: "اسألوا عن الثمن",
     quoteMessage: "السلام عليكم، أريد تقديراً للتكلفة بخصوص: {service}، {tier}.",
+    pricePrev: "الأثمنة السابقة",
+    priceNext: "الأثمنة التالية",
     bookingHeading: "كيف تحجزون",
     bookingSteps: [
       {

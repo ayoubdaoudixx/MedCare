@@ -40,3 +40,13 @@ export const QUICK_NEEDS: { slug: string; icon: string; label: DictKey; urgent?:
   { slug: "infirmiere-domicile", icon: "Syringe", label: "q3" },
   { slug: "garde-malade", icon: "HeartHandshake", label: "q4" },
 ];
+
+/**
+ * Services shown on the hero's "see all" button, to say what the four quick
+ * needs leave out. Their short labels make the line under the button.
+ */
+export const MORE_SERVICES: { slug: string; icon: string; short: DictKey }[] = [
+  { slug: "prelevement-analyses", icon: "TestTube", short: "sh6" },
+  { slug: "kinesitherapie-domicile", icon: "Stretching", short: "sh10" },
+  { slug: "teleconsultation", icon: "Video", short: "sh5" },
+];

@@ -2,11 +2,11 @@
 
 import { useRef } from "react";
 import Link from "next/link";
-import { ArrowRight, ChevronRight } from "lucide-react";
+import { ArrowDown, ChevronRight } from "lucide-react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { useI18n } from "@/lib/i18n-context";
-import { QUICK_NEEDS } from "@/lib/service-catalog";
+import { MORE_SERVICES, QUICK_NEEDS } from "@/lib/service-catalog";
 import { AppIcon } from "@/components/ui/app-icon";
 import { CallLink, WhatsAppLink } from "@/components/ui/cta";
 import { HeroStory } from "@/components/sections/hero-story";
@@ -19,7 +19,7 @@ gsap.registerPlugin(useGSAP);
 // until the layout has room (large screens). The visit itself is then told
 // by the scroll story (hero-story.tsx).
 export function Hero({ ready = true }: { ready?: boolean }) {
-  const { t } = useI18n();
+  const { lang, t } = useI18n();
   const root = useRef<HTMLElement>(null);
 
   useGSAP(
@@ -109,12 +109,36 @@ export function Hero({ ready = true }: { ready?: boolean }) {
               </li>
             ))}
           </ul>
+          {/* The way to the other seven services: a full-width blue button,
+              bigger than the four tiles, so it is not missed. The icons and
+              the line under the label show what else is there. */}
           <Link
             href="#services"
-            className="mt-2 inline-flex min-h-11 items-center gap-1.5 text-[0.9375rem] font-semibold text-brand-dark hover:underline"
+            className="press group mt-3 flex min-h-[4.5rem] items-center gap-3 rounded-2xl bg-brand py-3 pe-3 ps-4 text-white shadow-[0_10px_24px_-12px_rgb(18_120_173/0.7)] hover:bg-brand-dark lg:mt-4 lg:p-4 lg:pe-5"
           >
-            {t("hero_all")}
-            <ArrowRight className="size-4 rtl:-scale-x-100" aria-hidden="true" />
+            <span className="hidden shrink-0 -space-x-2.5 sm:flex rtl:space-x-reverse" aria-hidden="true">
+              {MORE_SERVICES.map((more) => (
+                <span
+                  key={more.slug}
+                  className="grid size-9 place-items-center rounded-full bg-white text-brand ring-2 ring-brand transition-colors duration-150 group-hover:ring-brand-dark lg:size-10"
+                >
+                  <AppIcon name={more.icon} className="size-[1.125rem] lg:size-5" />
+                </span>
+              ))}
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block text-[1.0625rem] font-bold leading-snug lg:text-lg">{t("hero_all")}</span>
+              <span className="mt-0.5 block truncate text-sm text-white/85">
+                {MORE_SERVICES.map((more) => t(more.short)).join(lang === "ar" ? "، " : ", ")}…
+              </span>
+            </span>
+            <span className="grid size-10 shrink-0 place-items-center rounded-full bg-white/15 ring-1 ring-white/25">
+              <ArrowDown
+                className="size-5 animate-[nudge-down_2.6s_ease-in-out_infinite]"
+                strokeWidth={2.5}
+                aria-hidden="true"
+              />
+            </span>
           </Link>
         </div>
       </div>

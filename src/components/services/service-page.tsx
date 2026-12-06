@@ -1,8 +1,9 @@
 "use client";
 
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Check, ChevronRight } from "lucide-react";
+import { Check, ChevronLeft, ChevronRight } from "lucide-react";
 import type { ServiceData } from "@/lib/services-data";
 import { PRICING_DISCLAIMER } from "@/lib/services-data";
 import { PRICING_DISCLAIMER_AR, getServiceAr } from "@/lib/services-data-ar";
@@ -233,8 +234,8 @@ export function ServicePage({ service: source }: { service: ServiceData }) {
           </div>
         </section>
 
-        {/* 5. Pricing */}
-        <section className="section-y bg-tint">
+        {/* 5. Pricing. Clipped sideways so the price row can never widen the page. */}
+        <section className="section-y overflow-x-clip bg-tint">
           <div className="shell">
             <ScrollReveal className="max-w-[65ch]">
               <h2 className="text-title">{copy.pricingHeading}</h2>
@@ -242,46 +243,21 @@ export function ServicePage({ service: source }: { service: ServiceData }) {
             </ScrollReveal>
 
             {service.pricing.length > 3 ? (
-              <PriceList service={service} />
+              <PriceRow service={service} />
             ) : (
               <ScrollReveal
                 stagger
                 className={cn(
                   "mt-8 grid gap-4 lg:mt-12 lg:gap-5",
-                  service.pricing.length === 2 ? "lg:grid-cols-2 lg:max-w-4xl" : "lg:grid-cols-3"
+                  service.pricing.length === 1
+                    ? "sm:max-w-md"
+                    : service.pricing.length === 2
+                      ? "lg:grid-cols-2 lg:max-w-4xl"
+                      : "lg:grid-cols-3"
                 )}
               >
                 {service.pricing.map((tier) => (
-                  <div
-                    key={tier.name}
-                    className="flex flex-col rounded-2xl bg-white p-6 ring-1 ring-line"
-                  >
-                    <h3 className="text-lg">{tier.name}</h3>
-                    <p className="mt-3 flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5">
-                      <span className="num text-[1.375rem] font-semibold leading-tight tracking-tight text-ink rtl:tracking-normal">
-                        {tier.price}
-                      </span>
-                      {tier.unit && <span className="text-sm text-muted-text">{tier.unit}</span>}
-                    </p>
-                    <ul className="mt-5 flex-1 space-y-2.5 border-t border-line pt-5">
-                      {tier.features.map((feature) => (
-                        <li key={feature} className="flex items-start gap-2.5 text-[0.9375rem] text-ink-soft">
-                          <Check className="mt-1 size-4 shrink-0 text-brand" strokeWidth={2.5} aria-hidden="true" />
-                          <span>{feature}</span>
-                        </li>
-                      ))}
-                    </ul>
-                    <WhatsAppLink
-                      place="service-pricing"
-                      variant="outline"
-                      message={copy.quoteMessage
-                        .replace("{service}", service.name)
-                        .replace("{tier}", tier.name)}
-                      className="mt-6 w-full"
-                    >
-                      {copy.quoteCta}
-                    </WhatsAppLink>
-                  </div>
+                  <PriceCard key={tier.name} tier={tier} service={service} />
                 ))}
               </ScrollReveal>
             )}
@@ -492,41 +468,115 @@ function ServiceDetailsBlock({ service }: { service: ServiceData }) {
   );
 }
 
-// A long price list (the ambulance has seven): one row per price, so the
-// amounts line up and a phone shows them without endless cards.
-function PriceList({ service }: { service: ServiceData }) {
-  const { lang, t } = useI18n();
+type PriceTier = ServiceData["pricing"][number];
+
+// One price: name, amount, what it includes, and a WhatsApp button that
+// names this tier in the message.
+function PriceCard({
+  tier,
+  service,
+  className,
+}: {
+  tier: PriceTier;
+  service: ServiceData;
+  className?: string;
+}) {
+  const { lang } = useI18n();
   const copy = SERVICE_PAGE_COPY[lang];
 
   return (
-    <ScrollReveal className="mt-8 lg:mt-12">
-      <ul className="divide-y divide-line overflow-hidden rounded-2xl bg-white ring-1 ring-line">
-        {service.pricing.map((tier) => (
-          <li
-            key={tier.name}
-            className="grid gap-x-6 gap-y-1 px-5 py-4 sm:grid-cols-[1fr_auto] sm:items-center sm:px-6 sm:py-5"
-          >
-            <div>
-              <h3 className={CARD_TITLE}>{tier.name}</h3>
-              {tier.features.length > 0 && (
-                <p className="mt-0.5 text-[0.9375rem] text-ink-soft">{tier.features.join(" · ")}</p>
-              )}
-            </div>
-            <p className="flex flex-wrap items-baseline gap-x-1.5 sm:justify-end sm:text-end">
-              <span className="num text-[1.1875rem] font-semibold text-ink">{tier.price}</span>
-              {tier.unit && <span className="text-sm text-muted-text">{tier.unit}</span>}
-            </p>
+    <div className={cn("flex flex-col rounded-2xl bg-white p-6 ring-1 ring-line", className)}>
+      <h3 className="text-lg">{tier.name}</h3>
+      <p className="mt-3 flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5">
+        <span className="num text-[1.375rem] font-semibold leading-tight tracking-tight text-ink rtl:tracking-normal">
+          {tier.price}
+        </span>
+        {tier.unit && <span className="text-sm text-muted-text">{tier.unit}</span>}
+      </p>
+      <ul className="mt-5 flex-1 space-y-2.5 border-t border-line pt-5">
+        {tier.features.map((feature) => (
+          <li key={feature} className="flex items-start gap-2.5 text-[0.9375rem] text-ink-soft">
+            <Check className="mt-1 size-4 shrink-0 text-brand" strokeWidth={2.5} aria-hidden="true" />
+            <span>{feature}</span>
           </li>
         ))}
       </ul>
       <WhatsAppLink
         place="service-pricing"
         variant="outline"
-        message={t("wa_service", { service: service.name })}
-        className="mt-5 w-full sm:w-auto"
+        message={copy.quoteMessage.replace("{service}", service.name).replace("{tier}", tier.name)}
+        className="mt-6 w-full"
       >
         {copy.quoteCta}
       </WhatsAppLink>
+    </div>
+  );
+}
+
+// A long set of prices (the ambulance has seven): the same cards, in one row
+// that slides. Phones swipe and see the next card peek in; desktops also get
+// arrows. The row runs to the screen edge on phones so no card looks cut.
+function PriceRow({ service }: { service: ServiceData }) {
+  const { lang } = useI18n();
+  const copy = SERVICE_PAGE_COPY[lang];
+  const rowRef = useRef<HTMLDivElement>(null);
+  const [edges, setEdges] = useState({ start: true, end: false });
+
+  const readEdges = useCallback(() => {
+    const row = rowRef.current;
+    if (!row) return;
+    // In RTL the scroll position runs from 0 down to a negative number.
+    const pos = Math.abs(row.scrollLeft);
+    const max = row.scrollWidth - row.clientWidth;
+    setEdges({ start: pos < 4, end: pos > max - 4 });
+  }, []);
+
+  useEffect(() => {
+    readEdges();
+    window.addEventListener("resize", readEdges);
+    return () => window.removeEventListener("resize", readEdges);
+  }, [readEdges, lang]);
+
+  const slide = (forward: boolean) => {
+    const row = rowRef.current;
+    if (!row) return;
+    const card = row.firstElementChild as HTMLElement | null;
+    const step = card ? card.offsetWidth + 20 : row.clientWidth * 0.8;
+    const rtl = getComputedStyle(row).direction === "rtl";
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    row.scrollBy({
+      left: (forward ? 1 : -1) * (rtl ? -1 : 1) * step,
+      behavior: reduce ? "auto" : "smooth",
+    });
+  };
+
+  const arrow =
+    "grid size-11 place-items-center rounded-full bg-white text-ink ring-1 ring-line transition-colors duration-150 hover:bg-tint-2 hover:text-brand-dark disabled:pointer-events-none disabled:opacity-40";
+
+  return (
+    <ScrollReveal className="mt-8 lg:mt-12">
+      <div className="mb-4 hidden justify-end gap-2 md:flex">
+        <button type="button" className={cn(arrow, "press")} aria-label={copy.pricePrev} disabled={edges.start} onClick={() => slide(false)}>
+          <ChevronLeft className="size-5 rtl:-scale-x-100" aria-hidden="true" />
+        </button>
+        <button type="button" className={cn(arrow, "press")} aria-label={copy.priceNext} disabled={edges.end} onClick={() => slide(true)}>
+          <ChevronRight className="size-5 rtl:-scale-x-100" aria-hidden="true" />
+        </button>
+      </div>
+      <div
+        ref={rowRef}
+        onScroll={readEdges}
+        className="scroll-row -mx-5 scroll-px-5 gap-4 px-5 pb-2 md:-mx-8 md:scroll-px-8 md:px-8 lg:mx-0 lg:scroll-px-0 lg:gap-5 lg:px-0"
+      >
+        {service.pricing.map((tier) => (
+          <PriceCard
+            key={tier.name}
+            tier={tier}
+            service={service}
+            className="w-[80%] max-w-[20rem] shrink-0 snap-start sm:w-[20rem] lg:w-[calc((100%-2.5rem)/3.3)] lg:max-w-none"
+          />
+        ))}
+      </div>
     </ScrollReveal>
   );
 }

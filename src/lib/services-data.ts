@@ -181,9 +181,8 @@ export const services: ServiceData[] = [
       ],
     },
     pricing: [
-      { name: "Visite de jour", price: "300 à 600 DH", unit: "/ visite", features: ["De 8h à 20h", "Examen clinique", "Ordonnance si besoin", "Compte-rendu"] },
-      { name: "Nuit, week-end et jour férié", price: "400 à 900 DH", unit: "/ visite", features: ["Disponible 24h/24", "Prix selon l'heure et l'urgence", "Médecin diplômé", "Ordonnance si besoin"], recommended: true },
-      { name: "Actes en plus", price: "150 à 300 DH", unit: "/ acte", features: ["Injection ou perfusion", "ECG", "Soins infirmiers", "Ajoutés au prix de la visite"] },
+      { name: "Visite de jour", price: "499 DH", unit: "/ visite", features: ["De 8h à 20h", "Examen clinique", "Ordonnance si besoin", "Compte-rendu"] },
+      { name: "Nuit, week-end et jour férié", price: "500 à 700 DH", unit: "/ visite", features: ["Disponible 24h/24", "Prix selon l'heure et l'urgence", "Médecin diplômé", "Ordonnance si besoin"], recommended: true },
     ],
     pricingNote: "Le prix dépend de l'heure de la visite et de votre quartier. Nous vous le donnons au téléphone avant d'envoyer le médecin.",
     faq: [
@@ -273,7 +272,7 @@ export const services: ServiceData[] = [
     pricing: [
       { name: "Garde de jour (8h)", price: "À partir de 250 DH", unit: "/ jour", features: ["8 heures de présence", "Aide quotidienne", "Surveillance", "Compagnie"] },
       { name: "Garde de nuit (12h)", price: "À partir de 350 DH", unit: "/ nuit", features: ["12 heures de veille", "Surveillance de nuit", "Aide aux levers", "Présence en cas de besoin"], recommended: true },
-      { name: "Garde continue (24h)", price: "À partir de 600 DH", unit: "/ jour", features: ["Présence 24h/24", "Relais d'équipe", "Aide de jour et veille de nuit", "Devis gratuit"] },
+      { name: "Garde continue (24h)", price: "À partir de 700 DH", unit: "/ jour", features: ["Présence 24h/24", "Relais d'équipe", "Aide de jour et veille de nuit", "Devis gratuit"] },
     ],
     faq: [
       { q: "Quelle est la différence entre garde de jour et de nuit ?", a: "La garde de jour (8h) couvre les activités de la journée. La garde de nuit (12h) est une veille pendant le sommeil. La formule 24h réunit les deux, avec un relais entre intervenants." },
@@ -324,7 +323,6 @@ export const services: ServiceData[] = [
     pricing: [
       { name: "Consultation générale", price: "À partir de 150 DH", unit: "/ consultation", features: ["Médecin généraliste", "Appel vidéo", "Ordonnance si besoin", "Compte-rendu"] },
       { name: "Consultation spécialiste", price: "À partir de 300 DH", unit: "/ consultation", features: ["Spécialiste selon disponibilité", "Appel vidéo", "Ordonnance si besoin", "Orientation si besoin"], recommended: true },
-      { name: "Abonnement famille", price: "À partir de 500 DH", unit: "/ mois", features: ["Pour les membres du foyer", "Médecin généraliste", "Appel vidéo", "Conditions précisées par téléphone"] },
     ],
     faq: [
       { q: "De quoi ai-je besoin pour une téléconsultation ?", a: "D'un smartphone, d'une tablette ou d'un ordinateur avec une caméra et une connexion internet. Nous vous indiquons comment rejoindre l'appel quand vous prenez rendez-vous." },
@@ -366,9 +364,7 @@ export const services: ServiceData[] = [
       ],
     },
     pricing: [
-      { name: "Déplacement préleveur", price: "À partir de 80 DH", unit: "/ domicile", features: ["Préleveur qualifié", "Matériel stérile", "À domicile", "Hors coût d'analyse"] },
-      { name: "Bilan standard", price: "À partir de 250 DH", unit: "/ bilan", features: ["Prélèvement inclus", "Analyse en laboratoire", "Sur prescription", "Délai indiqué au rendez-vous"], recommended: true },
-      { name: "Forfait famille", price: "À partir de 600 DH", unit: "/ intervention", features: ["Plusieurs personnes", "Un seul déplacement", "Même adresse", "Devis gratuit"] },
+      { name: "Analyses à domicile", price: "Selon l'ordonnance", unit: "", features: ["Prélèvement à domicile", "Analyse en laboratoire", "Prix selon les analyses prescrites par votre médecin", "Devis gratuit"], recommended: true },
     ],
     faq: [
       { q: "Dois-je être à jeun pour la prise de sang ?", a: "Cela dépend de l'analyse. Pour certains bilans, un jeûne de 8 à 12 heures est demandé. Nous vous donnons les consignes lors de la prise de rendez-vous." },
@@ -408,8 +404,6 @@ export const services: ServiceData[] = [
       ],
     },
     pricing: [
-      { name: "Transfert inter-villes", price: "À partir de 8 DH", unit: "/ km", features: ["Ambulance médicalisée", "Équipe d'accompagnement", "Surveillance pendant le trajet", "Devis gratuit"] },
-      { name: "Rapatriement national", price: "Sur devis", unit: "", features: ["Organisation du transfert", "Équipe selon l'état du patient", "Lien avec les hôpitaux", "Formalités"], recommended: true },
       { name: "Rapatriement international", price: "Sur devis", unit: "", features: ["Avion médicalisé", "Retour depuis l'étranger", "Avis d'un médecin", "Formalités"] },
     ],
     faq: [
@@ -536,8 +530,7 @@ export const services: ServiceData[] = [
       ],
     },
     pricing: [
-      { name: "Séance à domicile", price: "150 à 500 DH", unit: "/ séance", features: ["30 à 60 minutes", "Prix selon le soin et la durée", "Sur ordonnance", "Kinésithérapeute diplômé"], recommended: true },
-      { name: "Frais de déplacement", price: "50 à 100 DH", unit: "/ visite", features: ["Selon votre quartier", "Parfois compris dans la séance", "Indiqués avant la première séance"] },
+      { name: "Séance à domicile", price: "À partir de 250 DH", unit: "/ séance", features: ["Prix selon le soin et la durée", "Sur ordonnance", "Kinésithérapeute diplômé"], recommended: true },
     ],
     pricingNote:
       "Avec l'ordonnance, vous pouvez déposer un dossier de remboursement à la CNSS, à la CNOPS ou à votre mutuelle si votre contrat couvre ces soins.",
